@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADC Construction — Rreth Nesh</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold: #C9A84C; --gold-light: #E8C97A;
+      --black: #1C1C1A; --dark: #232320; --dark2: #2A2A27; --dark3: #313130;
+      --white: #F5F3EE; --gray: #9A9A90; --gray-light: #C5C5BC;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Montserrat', sans-serif;
+      --transition: 0.3s ease;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--black); color: var(--white); font-family: var(--sans); font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+    a { text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 4rem; background: rgba(28,28,26,0.93); backdrop-filter: blur(12px); border-bottom: 0.5px solid rgba(201,168,76,0.2); }
+    .nav-logo { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; color: var(--white); letter-spacing: 0.05em; }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray); transition: color var(--transition); }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-cta { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); border: 0.5px solid var(--gold); padding: 0.6rem 1.4rem; transition: all var(--transition); }
+    .nav-cta:hover { background: var(--gold); color: var(--black); }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+    .nav-hamburger span { display: block; width: 24px; height: 1px; background: var(--gold); }
+    .mobile-menu { display: none; position: fixed; inset: 0; background: var(--black); z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-size: 1.1rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray); transition: color var(--transition); }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-close { position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; color: var(--gold); font-size: 1.8rem; cursor: pointer; }
+
+    /* PAGE HERO */
+    .page-hero { padding: 10rem 4rem 0; background: var(--dark); }
+    .section-tag { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem; }
+    .section-tag::before { content: ''; display: block; width: 30px; height: 0.5px; background: var(--gold); }
+    .page-title { font-family: var(--serif); font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 300; line-height: 1.05; max-width: 700px; }
+    .page-title em { font-style: italic; color: var(--gold); }
+    .gold-line { width: 60px; height: 0.5px; background: var(--gold); margin: 2rem 0; }
+
+    /* STORY */
+    .story-section { padding: 5rem 4rem; background: var(--dark); display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; border-bottom: 0.5px solid rgba(201,168,76,0.1); }
+    .story-img-wrap { position: relative; }
+    .story-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; filter: brightness(0.75) sepia(0.1); }
+    .story-badge { position: absolute; bottom: -2rem; right: -2rem; width: 140px; height: 140px; background: var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .story-badge-num { font-family: var(--serif); font-size: 2.8rem; font-weight: 300; color: var(--black); line-height: 1; }
+    .story-badge-text { font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--black); text-align: center; margin-top: 0.3rem; }
+    .story-body { font-size: 0.82rem; color: var(--gray); line-height: 1.9; margin-bottom: 1.5rem; }
+    .story-title { font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 300; margin-bottom: 1.5rem; }
+    .story-title em { font-style: italic; color: var(--gold); }
+
+    /* VALUES */
+    .values-section { padding: 6rem 4rem; background: var(--black); }
+    .values-title { font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 300; margin-bottom: 4rem; }
+    .values-title em { font-style: italic; color: var(--gold); }
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 0.5px solid rgba(201,168,76,0.15); }
+    .value-item { padding: 3rem 2.5rem; border-right: 0.5px solid rgba(201,168,76,0.15); }
+    .value-item:last-child { border-right: none; }
+    .value-icon { font-family: var(--serif); font-size: 2.5rem; color: rgba(201,168,76,0.3); margin-bottom: 1.5rem; }
+    .value-title { font-family: var(--serif); font-size: 1.3rem; color: var(--white); margin-bottom: 0.8rem; }
+    .value-desc { font-size: 0.77rem; color: var(--gray); line-height: 1.9; }
+
+    /* TIMELINE */
+    .timeline-section { padding: 6rem 4rem; background: var(--dark2); }
+    .timeline-title { font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 300; margin-bottom: 4rem; }
+    .timeline-title em { font-style: italic; color: var(--gold); }
+    .timeline { display: flex; flex-direction: column; gap: 0; max-width: 800px; }
+    .tl-item { display: grid; grid-template-columns: 100px 1fr; gap: 2rem; padding: 2.5rem 0; border-bottom: 0.5px solid rgba(201,168,76,0.1); align-items: start; }
+    .tl-item:last-child { border-bottom: none; }
+    .tl-year { font-family: var(--serif); font-size: 1.8rem; font-weight: 300; color: var(--gold); }
+    .tl-title { font-family: var(--serif); font-size: 1.1rem; color: var(--white); margin-bottom: 0.4rem; }
+    .tl-desc { font-size: 0.77rem; color: var(--gray); line-height: 1.8; }
+
+    /* TEAM */
+    .team-section { padding: 6rem 4rem; background: var(--black); }
+    .team-title { font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 300; margin-bottom: 4rem; }
+    .team-title em { font-style: italic; color: var(--gold); }
+    .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; }
+    .team-card { }
+    .team-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; filter: brightness(0.7) grayscale(0.2); transition: filter 0.4s ease; }
+    .team-card:hover .team-img { filter: brightness(0.88) grayscale(0); }
+    .team-info { padding: 1.2rem 0 0; }
+    .team-name { font-family: var(--serif); font-size: 1.15rem; color: var(--white); }
+    .team-role { font-size: 0.63rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-top: 0.25rem; }
+    .team-bio { font-size: 0.72rem; color: var(--gray); margin-top: 0.6rem; line-height: 1.7; }
+
+    /* CTA */
+    .cta-section { padding: 5rem 4rem; background: var(--dark); border-top: 0.5px solid rgba(201,168,76,0.15); display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    .cta-text h3 { font-family: var(--serif); font-size: 2rem; font-weight: 300; }
+    .cta-text h3 em { font-style: italic; color: var(--gold); }
+    .cta-text p { font-size: 0.82rem; color: var(--gray); margin-top: 0.5rem; }
+    .btn-primary { display: inline-block; background: var(--gold); color: var(--black); font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 1rem 2.5rem; font-weight: 500; transition: background var(--transition); }
+    .btn-primary:hover { background: var(--gold-light); }
+
+    /* FOOTER */
+    footer { background: var(--black); border-top: 0.5px solid rgba(201,168,76,0.15); padding: 2.5rem 4rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+    .footer-logo { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; color: var(--white); }
+    .footer-logo span { color: var(--gold); }
+    .footer-links { display: flex; gap: 2rem; list-style: none; flex-wrap: wrap; }
+    .footer-links a { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray); transition: color var(--transition); }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy { font-size: 0.65rem; color: rgba(154,154,144,0.5); }
+
+    @media (max-width: 1024px) {
+      nav, .page-hero, .story-section, .values-section, .timeline-section, .team-section, .cta-section { padding-left: 2rem; padding-right: 2rem; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      .page-hero { padding: 8rem 1.5rem 0; }
+      .story-section { grid-template-columns: 1fr; gap: 4rem; padding: 4rem 1.5rem; }
+      .story-badge { bottom: -1.5rem; right: -0.5rem; }
+      .values-grid { grid-template-columns: 1fr; }
+      .value-item { border-right: none; border-bottom: 0.5px solid rgba(201,168,76,0.15); }
+      .value-item:last-child { border-bottom: none; }
+      .values-section, .timeline-section, .team-section, .cta-section { padding: 4rem 1.5rem; }
+      .team-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+      .cta-section { flex-direction: column; }
+      footer { padding: 2rem 1.5rem; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">ADC <span>Construction</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="sherbime.html">Shërbime</a></li>
+    <li><a href="projektet.html">Projektet</a></li>
+    <li><a href="rreth.html" class="active">Rreth Nesh</a></li>
+  </ul>
+  <a href="kontakt.html" class="nav-cta">Na Kontaktoni</a>
+  <button class="nav-hamburger" onclick="document.getElementById('mobileMenu').classList.add('open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="document.getElementById('mobileMenu').classList.remove('open')">✕</button>
+  <a href="index.html" onclick="document.getElementById('mobileMenu').classList.remove('open')">Home</a>
+  <a href="sherbime.html" onclick="document.getElementById('mobileMenu').classList.remove('open')">Shërbime</a>
+  <a href="projektet.html" onclick="document.getElementById('mobileMenu').classList.remove('open')">Projektet</a>
+  <a href="rreth.html" onclick="document.getElementById('mobileMenu').classList.remove('open')">Rreth Nesh</a>
+  <a href="kontakt.html" onclick="document.getElementById('mobileMenu').classList.remove('open')">Kontakt</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="section-tag">Kush Jemi</div>
+  <h1 class="page-title">Rreth <em>ADC</em><br>Construction</h1>
+  <div class="gold-line"></div>
+</section>
+
+<!-- STORY -->
+<section class="story-section">
+  <div class="story-img-wrap">
+    <img class="story-img" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80" alt="Kantieri ADC">
+    <div class="story-badge">
+      <div class="story-badge-num">19</div>
+      <div class="story-badge-text">Vite<br>Eksperiencë</div>
+    </div>
+  </div>
+  <div>
+    <div class="section-tag">Historia Jonë</div>
+    <div class="story-title">Kompania <em>Juaj</em><br>e Besueshme</div>
+    <p class="story-body">ADC Construction u themelua në 2005 me një vizion të qartë: të transformojë peisazhin urban shqiptar nëpërmjet ndërtimit cilësor dhe dizajnit të mençur. Filluam me një ekip prej 12 personash dhe një ambicie të pakufishme.</p>
+    <p class="story-body">Sot jemi ndër kompanitë lider të sektorit të ndërtimit në Shqipëri, me mbi 200 punonjës, projekte të realizuara nga Tirana deri në Sarandë, dhe një reputacion të ndërtuar me punë dhe integritet.</p>
+    <p class="story-body">Çdo projekt trajtohet si kryevepër — nga inxhinieria e themeleve deri tek finishet e fundit, procesi kontrollohet me rigorozitet absolut dhe transparencë të plotë ndaj çdo klienti.</p>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values-section">
+  <div class="section-tag">Vlerat Tona</div>
+  <div class="values-title">Çfarë na <em>Dallon</em></div>
+  <div class="values-grid">
+    <div class="value-item">
+      <div class="value-icon">I</div>
+      <div class="value-title">Integritet</div>
+      <p class="value-desc">Transparencë e plotë me klientët, furnitorët dhe partnerët. Çmimi që rëndas kontratat është çmimi final.</p>
+    </div>
+    <div class="value-item">
+      <div class="value-icon">C</div>
+      <div class="value-title">Cilësi</div>
+      <p class="value-desc">Materiale europiane, standarde ISO dhe supervizion 24/7. Nuk bëjmë kompromis me cilësinë — as kur kushton.</p>
+    </div>
+    <div class="value-item">
+      <div class="value-icon">I</div>
+      <div class="value-title">Inovacion</div>
+      <p class="value-desc">Teknologji moderne ndërtimi, BIM 3D modeling dhe metoda të qëndrueshme me impakt minimal mjedisor.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section">
+  <div class="section-tag">Historia Jonë</div>
+  <div class="timeline-title">20 Vite <em>Rrugëtim</em></div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">2005</div>
+      <div><div class="tl-title">Themelimi</div><p class="tl-desc">ADC Construction hap dyert me 12 punonjës dhe projektin e parë rezidencial në Tiranë — Pallati Shqiponja.</p></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2009</div>
+      <div><div class="tl-title">Zgjerimi në Durrës</div><p class="tl-desc">Hapim zyrën e dytë në Durrës dhe realizojmë projektin e parë komercial — Qendra Tregtare Adriatik.</p></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2014</div>
+      <div><div class="tl-title">Certifikimi ISO</div><p class="tl-desc">Marrim certifikimin ISO 9001:2015 për menaxhimin e cilësisë — ndër të parët në sektorin e ndërtimit shqiptar.</p></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2018</div>
+      <div><div class="tl-title">100+ Projekte</div><p class="tl-desc">Festojmë projektin e 100-të me 150 punonjës dhe zgjerim në Vlorë, Sarandë dhe Shkodër.</p></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2024</div>
+      <div><div class="tl-title">Sot</div><p class="tl-desc">Mbi 200 punonjës, 48+ projekte premium të dorëzuara dhe pozicioni lider në tregun e ndërtimit shqiptar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-section">
+  <div class="section-tag">Njerëzit Tanë</div>
+  <div class="team-title">Ekipi <em>Drejtues</em></div>
+  <div class="team-grid">
+    <div class="team-card">
+      <img class="team-img" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=500&q=80" alt="Artan Dervishi">
+      <div class="team-info">
+        <div class="team-name">Artan Dervishi</div>
+        <div class="team-role">CEO & Themelues</div>
+        <p class="team-bio">20+ vite eksperiencë. Inxhinier Ndërtimi nga Universiteti Politeknik i Tiranës, Master në Menaxhim Projekti nga Milano.</p>
+      </div>
+    </div>
+    <div class="team-card">
+      <img class="team-img" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500&q=80" alt="Mirela Gashi">
+      <div class="team-info">
+        <div class="team-name">Mirela Gashi</div>
+        <div class="team-role">Drejtore Arkitekturë</div>
+        <p class="team-bio">Arkitekte e diplomuar nga Roma Tre. Specializim në dizajn rezidencial dhe urban planning. 15 vite eksperiencë.</p>
+      </div>
+    </div>
+    <div class="team-card">
+      <img class="team-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80" alt="Besnik Hoxha">
+      <div class="team-info">
+        <div class="team-name">Besnik Hoxha</div>
+        <div class="team-role">Inxhinier Kryesor</div>
+        <p class="team-bio">Inxhinier Konstruktiv me fokus në ndërtime të larta. Ekspert i sistemeve sizmike dhe çeliqeve strukturale.</p>
+      </div>
+    </div>
+    <div class="team-card">
+      <img class="team-img" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&q=80" alt="Dorina Çela">
+      <div class="team-info">
+        <div class="team-name">Dorina Çela</div>
+        <div class="team-role">Drejtore Financiare</div>
+        <p class="team-bio">MBA nga Universiteti Bocconi. Menaxhon buxhetet e projekteve dhe marrëdhëniet me investitorët.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="cta-text">
+    <h3>Dëshiron të punosh <em>me ne?</em></h3>
+    <p>Jemi gjithmonë duke kërkuar talente të reja. Na kontakto.</p>
+  </div>
+  <a href="kontakt.html" class="btn-primary">Na Kontaktoni →</a>
+</div>
+
+<footer>
+  <div class="footer-logo">ADC <span>Construction</span></div>
+  <ul class="footer-links">
+    <li><a href="sherbime.html">Shërbime</a></li>
+    <li><a href="projektet.html">Projektet</a></li>
+    <li><a href="rreth.html">Rreth Nesh</a></li>
+    <li><a href="kontakt.html">Kontakt</a></li>
+  </ul>
+  <div class="footer-copy">© 2024 ADC Construction. Të gjitha të drejtat e rezervuara.</div>
+</footer>
+
+</body>
+</html>

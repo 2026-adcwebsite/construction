@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADC Construction — Kontakt</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold: #C9A84C; --gold-light: #E8C97A;
+      --black: #1C1C1A; --dark: #232320; --dark2: #2A2A27; --dark3: #313130;
+      --white: #F5F3EE; --gray: #9A9A90; --gray-light: #C5C5BC;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Montserrat', sans-serif;
+      --transition: 0.3s ease;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--black); color: var(--white); font-family: var(--sans); font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+    a { text-decoration: none; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 4rem; background: rgba(28,28,26,0.93); backdrop-filter: blur(12px); border-bottom: 0.5px solid rgba(201,168,76,0.2); }
+    .nav-logo { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; color: var(--white); letter-spacing: 0.05em; }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray); transition: color var(--transition); }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-cta { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); border: 0.5px solid var(--gold); padding: 0.6rem 1.4rem; transition: all var(--transition); }
+    .nav-cta:hover { background: var(--gold); color: var(--black); }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+    .nav-hamburger span { display: block; width: 24px; height: 1px; background: var(--gold); }
+    .mobile-menu { display: none; position: fixed; inset: 0; background: var(--black); z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-size: 1.1rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray); transition: color var(--transition); }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-close { position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; color: var(--gold); font-size: 1.8rem; cursor: pointer; }
+
+    /* PAGE HERO */
+    .page-hero { padding: 10rem 4rem 5rem; background: var(--dark); border-bottom: 0.5px solid rgba(201,168,76,0.1); }
+    .section-tag { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem; }
+    .section-tag::before { content: ''; display: block; width: 30px; height: 0.5px; background: var(--gold); }
+    .page-title { font-family: var(--serif); font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 300; line-height: 1.05; max-width: 700px; }
+    .page-title em { font-style: italic; color: var(--gold); }
+    .page-subtitle { font-size: 0.85rem; color: var(--gray); max-width: 500px; margin-top: 1.5rem; line-height: 1.9; }
+    .gold-line { width: 60px; height: 0.5px; background: var(--gold); margin: 2rem 0; }
+
+    /* KONTAKT MAIN */
+    .kontakt-main { padding: 6rem 4rem; background: var(--black); display: grid; grid-template-columns: 1fr 1.4fr; gap: 6rem; align-items: start; }
+
+    /* INFO */
+    .kontakt-info-title { font-family: var(--serif); font-size: 1.8rem; font-weight: 300; margin-bottom: 2.5rem; }
+    .kontakt-info-title em { font-style: italic; color: var(--gold); }
+    .kontakt-cards { display: flex; flex-direction: column; gap: 0; }
+    .kontakt-card { padding: 1.8rem 2rem; border: 0.5px solid rgba(201,168,76,0.15); border-bottom: none; transition: background var(--transition); }
+    .kontakt-card:last-child { border-bottom: 0.5px solid rgba(201,168,76,0.15); }
+    .kontakt-card:hover { background: rgba(201,168,76,0.03); }
+    .kontakt-card-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+    .kontakt-card-value { font-size: 0.88rem; color: var(--white); }
+    .kontakt-card-sub { font-size: 0.73rem; color: var(--gray); margin-top: 0.2rem; }
+
+    /* ZYRAT */
+    .offices { margin-top: 3rem; }
+    .offices-title { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+    .office-item { padding: 1.5rem 0; border-bottom: 0.5px solid rgba(201,168,76,0.1); }
+    .office-item:last-child { border-bottom: none; }
+    .office-city { font-family: var(--serif); font-size: 1.1rem; color: var(--white); margin-bottom: 0.3rem; }
+    .office-addr { font-size: 0.75rem; color: var(--gray); }
+
+    /* FORM */
+    .form-title { font-family: var(--serif); font-size: 1.8rem; font-weight: 300; margin-bottom: 2.5rem; }
+    .form-title em { font-style: italic; color: var(--gold); }
+    .kontakt-form { display: flex; flex-direction: column; border: 0.5px solid rgba(201,168,76,0.2); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; }
+    .form-field { padding: 1.4rem 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; border-right: 0.5px solid rgba(201,168,76,0.15); border-bottom: 0.5px solid rgba(201,168,76,0.15); }
+    .form-field:last-child, .form-row .form-field:nth-child(even) { border-right: none; }
+    .form-full { grid-column: span 2; }
+    .form-field label { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-family: var(--sans); }
+    .form-field input, .form-field textarea, .form-field select { background: transparent; border: none; outline: none; color: var(--white); font-family: var(--sans); font-size: 0.82rem; font-weight: 300; resize: none; width: 100%; }
+    .form-field input::placeholder, .form-field textarea::placeholder { color: rgba(245,243,238,0.18); }
+    .form-field select option { background: var(--dark2); color: var(--white); }
+    .form-last { border-bottom: none; }
+    .form-submit { background: var(--gold); color: var(--black); border: none; padding: 1.3rem 2.5rem; font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; cursor: pointer; transition: background var(--transition); width: 100%; }
+    .form-submit:hover { background: var(--gold-light); }
+    .form-note { font-size: 0.68rem; color: var(--gray); text-align: center; margin-top: 1rem; }
+
+    /* MAP PLACEHOLDER */
+    .map-section { padding: 0 4rem 6rem; background: var(--black); }
+    .map-placeholder { width: 100%; height: 320px; background: var(--dark2); border: 0.5px solid rgba(201,168,76,0.15); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 1rem; }
+    .map-placeholder p { font-size: 0.75rem; color: var(--gray); letter-spacing: 0.1em; text-transform: uppercase; }
+    .map-placeholder span { font-family: var(--serif); font-size: 2rem; color: rgba(201,168,76,0.3); }
+
+    /* FOOTER */
+    footer { background: var(--black); border-top: 0.5px solid rgba(201,168,76,0.15); padding: 2.5rem 4rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+    .footer-logo { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; color: var(--white); }
+    .footer-logo span { color: var(--gold); }
+    .footer-links { display: flex; gap: 2rem; list-style: none; flex-wrap: wrap; }
+    .footer-links a { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray); transition: color var(--transition); }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy { font-size: 0.65rem; color: rgba(154,154,144,0.5); }
+
+    /* SUCCESS */
+    .form-success { display: none; padding: 3rem; text-align: center; }
+    .form-success.show { display: block; }
+    .form-success-icon { font-family: var(--serif); font-size: 3rem; color: var(--gold); margin-bottom: 1rem; }
+    .form-success h3 { font-family: var(--serif); font-size: 1.5rem; font-weight: 300; margin-bottom: 0.5rem; }
+    .form-success p { font-size: 0.78rem; color: var(--gray); }
+
+    @media (max-width: 1024px) {
+      nav, .page-hero, .kontakt-main, .map-section { padding-left: 2rem; padding-right: 2rem; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      .page-hero { padding: 8rem 1.5rem 3rem; }
+      .kontakt-main { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 1.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-full { grid-column: span 1; }
+      .form-field { border-right: none !important; }
+      .map-section { padding: 0 1.5rem 4rem; }
+      footer { padding: 2rem 1.5rem; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">ADC <span>Construction</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="sherbime.html">Shërbime</a></li>
+    <li><a href="projektet.html">Projektet</a></li>
+    <li><a href="rreth.html">Rreth Nesh</a></li>
+  </ul>
+  <a href="kontakt.html" class="nav-cta active">Na Kontaktoni</a>
+  <button class="nav-hamburger" onclick="document.getElementById('mobileMenu').classList.add('open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="document.getElementById('mobileMenu').classList.remove('open')">✕</button>
+  <a href="index.html" onclick="document.getElementById('mobileMenu').classList.remove('open')">Home</a>
+  <a href="sherbime.html" onclick="document.getElementById('mobileMenu').classList.remove('open')">Shërbime</a>
+  <a href="projektet.html" onclick="document.getElementById('mobileMenu').classList.remove('open')">Projektet</a>
+  <a href="rreth.html" onclick="document.getElementById('mobileMenu').classList.remove('open')">Rreth Nesh</a>
+  <a href="kontakt.html" onclick="document.getElementById('mobileMenu').classList.remove('open')">Kontakt</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="section-tag">Na Gjeni</div>
+  <h1 class="page-title">Le të <em>Flasim</em><br>për Projektin Tuaj</h1>
+  <div class="gold-line"></div>
+  <p class="page-subtitle">Pavarësisht nëse jeni investitor, blerës apo zhvillues — jemi këtu për t'ju dëgjuar dhe ofruar zgjidhjen e duhur.</p>
+</section>
+
+<!-- MAIN KONTAKT -->
+<section class="kontakt-main">
+
+  <!-- INFO -->
+  <div>
+    <div class="kontakt-info-title">Informacioni <em>i Kontaktit</em></div>
+    <div class="kontakt-cards">
+      <div class="kontakt-card">
+        <div class="kontakt-card-label">Telefon</div>
+        <div class="kontakt-card-value">+355 69 200 0000</div>
+        <div class="kontakt-card-sub">E Hënë – E Premte, 09:00 – 18:00</div>
+      </div>
+      <div class="kontakt-card">
+        <div class="kontakt-card-label">Email</div>
+        <div class="kontakt-card-value">info@adcconstruction.al</div>
+        <div class="kontakt-card-sub">Përgjigje brenda 24 orëve</div>
+      </div>
+      <div class="kontakt-card">
+        <div class="kontakt-card-label">Zyra Qendrore</div>
+        <div class="kontakt-card-value">Rr. Myslym Shyri, Tiranë 1001</div>
+        <div class="kontakt-card-sub">Kati 5, Pallati i Ri</div>
+      </div>
+      <div class="kontakt-card">
+        <div class="kontakt-card-label">Orari i Punës</div>
+        <div class="kontakt-card-value">E Hënë – E Premte</div>
+        <div class="kontakt-card-sub">09:00 – 18:00 · E Shtunë me takim</div>
+      </div>
+    </div>
+
+    <div class="offices">
+      <div class="offices-title">Zyrat Tona</div>
+      <div class="office-item">
+        <div class="office-city">Tiranë — Zyra Qendrore</div>
+        <div class="office-addr">Rr. Myslym Shyri, Pallati i Ri, Kati 5, Tiranë 1001</div>
+      </div>
+      <div class="office-item">
+        <div class="office-city">Durrës</div>
+        <div class="office-addr">Rr. Aleksander Goga, Pallati ADC, Durrës 2001</div>
+      </div>
+      <div class="office-item">
+        <div class="office-city">Vlorë</div>
+        <div class="office-addr">Bulevardi Ismail Qemali, Kati 2, Vlorë 9401</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div>
+    <div class="form-title">Dërgoni <em>Kërkesën</em></div>
+
+    <div class="kontakt-form" id="kontaktForm">
+      <div class="form-row">
+        <div class="form-field">
+          <label>Emri *</label>
+          <input type="text" id="fname" placeholder="Emri juaj">
+        </div>
+        <div class="form-field">
+          <label>Mbiemri *</label>
+          <input type="text" id="lname" placeholder="Mbiemri juaj">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Email *</label>
+          <input type="email" id="email" placeholder="email@juaj.al">
+        </div>
+        <div class="form-field">
+          <label>Telefon</label>
+          <input type="tel" id="phone" placeholder="+355 6X XXX XXXX">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field form-full">
+          <label>Lloji i Kërkesës</label>
+          <select id="type">
+            <option value="">Zgjidhni...</option>
+            <option>Blerje Apartamenti</option>
+            <option>Projekt Rezidencial Custom</option>
+            <option>Projekt Komercial</option>
+            <option>Konsulencë Teknike</option>
+            <option>Bashkëpunim / Partneritet</option>
+            <option>Tjetër</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field form-full">
+          <label>Buxheti Aproximativ</label>
+          <select id="budget">
+            <option value="">Zgjidhni...</option>
+            <option>Deri në 50,000 €</option>
+            <option>50,000 – 150,000 €</option>
+            <option>150,000 – 500,000 €</option>
+            <option>Mbi 500,000 €</option>
+            <option>Preferon të diskutohet</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field form-full form-last">
+          <label>Mesazhi *</label>
+          <textarea id="message" rows="5" placeholder="Përshkruani projektin ose pyetjen tuaj..."></textarea>
+        </div>
+      </div>
+      <button class="form-submit" id="submitBtn" type="button" onclick="submitForm()">
+        Dërgoni Kërkesën →
+      </button>
+    </div>
+
+    <div class="form-success" id="formSuccess">
+      <div class="form-success-icon">✓</div>
+      <h3>Kërkesa u dërgua me sukses!</h3>
+      <p>Do t'ju kontaktojmë brenda 24 orëve. Faleminderit për interesimin tuaj.</p>
+    </div>
+
+    <p class="form-note">* Fushat e shënuara janë të detyrueshme. Të dhënat tuaja trajtohen me konfidencialitet të plotë.</p>
+  </div>
+
+</section>
+
+<!-- MAP PLACEHOLDER -->
+<div class="map-section">
+  <div class="map-placeholder">
+    <span>⊕</span>
+    <p>Harta — Rr. Myslym Shyri, Tiranë</p>
+    <p style="font-size:0.62rem; opacity:0.5;">Zëvendëso me Google Maps iframe</p>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">ADC <span>Construction</span></div>
+  <ul class="footer-links">
+    <li><a href="sherbime.html">Shërbime</a></li>
+    <li><a href="projektet.html">Projektet</a></li>
+    <li><a href="rreth.html">Rreth Nesh</a></li>
+    <li><a href="kontakt.html">Kontakt</a></li>
+  </ul>
+  <div class="footer-copy">© 2024 ADC Construction. Të gjitha të drejtat e rezervuara.</div>
+</footer>
+
+<script>
+  function submitForm() {
+    const fname = document.getElementById('fname').value.trim();
+    const lname = document.getElementById('lname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    if (!fname || !lname || !email || !message) {
+      const fields = [
+        { id: 'fname', val: fname },
+        { id: 'lname', val: lname },
+        { id: 'email', val: email },
+        { id: 'message', val: message }
+      ];
+      fields.forEach(f => {
+        const el = document.getElementById(f.id);
+        el.style.borderBottom = f.val ? '' : '1px solid var(--gold)';
+      });
+      return;
+    }
+
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'Duke dërguar...';
+    btn.disabled = true;
+
+    setTimeout(() => {
+      document.getElementById('kontaktForm').style.display = 'none';
+      document.getElementById('formSuccess').classList.add('show');
+    }, 1200);
+  }
+</script>
+
+</body>
+</html>

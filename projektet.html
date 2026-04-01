@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADC Construction — Projektet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold: #C9A84C; --gold-light: #E8C97A; --gold-dark: #8B6914;
+      --black: #1C1C1A; --dark: #232320; --dark2: #2A2A27; --dark3: #313130;
+      --white: #F5F3EE; --gray: #9A9A90; --gray-light: #C5C5BC;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Montserrat', sans-serif;
+      --transition: 0.3s ease;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--black); color: var(--white); font-family: var(--sans); font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+    a { text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 4rem; background: rgba(28,28,26,0.93); backdrop-filter: blur(12px); border-bottom: 0.5px solid rgba(201,168,76,0.2); }
+    .nav-logo { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; color: var(--white); letter-spacing: 0.05em; }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray); transition: color var(--transition); }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-cta { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); border: 0.5px solid var(--gold); padding: 0.6rem 1.4rem; transition: all var(--transition); }
+    .nav-cta:hover { background: var(--gold); color: var(--black); }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+    .nav-hamburger span { display: block; width: 24px; height: 1px; background: var(--gold); }
+    .mobile-menu { display: none; position: fixed; inset: 0; background: var(--black); z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-size: 1.1rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray); transition: color var(--transition); }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-close { position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; color: var(--gold); font-size: 1.8rem; cursor: pointer; }
+
+    /* PAGE HERO */
+    .page-hero { padding: 10rem 4rem 5rem; background: var(--dark); border-bottom: 0.5px solid rgba(201,168,76,0.15); position: relative; overflow: hidden; }
+    .page-hero::before { content: ''; position: absolute; top: -50px; right: -100px; width: 400px; height: 400px; border: 0.5px solid rgba(201,168,76,0.08); border-radius: 50%; }
+    .section-tag { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem; }
+    .section-tag::before { content: ''; display: block; width: 30px; height: 0.5px; background: var(--gold); }
+    .page-title { font-family: var(--serif); font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 300; line-height: 1.05; max-width: 700px; }
+    .page-title em { font-style: italic; color: var(--gold); }
+    .page-subtitle { font-size: 0.85rem; color: var(--gray); max-width: 500px; margin-top: 1.5rem; line-height: 1.9; }
+    .gold-line { width: 60px; height: 0.5px; background: var(--gold); margin: 2rem 0; }
+
+    /* FILTER */
+    .filter-bar { padding: 2.5rem 4rem; background: var(--dark2); border-bottom: 0.5px solid rgba(201,168,76,0.1); display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .filter-btn { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.55rem 1.3rem; background: none; border: 0.5px solid rgba(201,168,76,0.25); color: var(--gray); cursor: pointer; transition: all var(--transition); font-family: var(--sans); }
+    .filter-btn:hover, .filter-btn.active { background: var(--gold); color: var(--black); border-color: var(--gold); }
+
+    /* FEATURED PROJECT */
+    .featured { padding: 5rem 4rem 3rem; background: var(--black); }
+    .featured-tag { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem; }
+    .featured-tag::before { content: ''; display: block; width: 30px; height: 0.5px; background: var(--gold); }
+    .featured-card { position: relative; overflow: hidden; aspect-ratio: 16/7; background: var(--dark3); }
+    .featured-img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.55); transition: transform 0.7s ease, filter 0.4s ease; }
+    .featured-card:hover .featured-img { transform: scale(1.03); filter: brightness(0.7); }
+    .featured-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 3rem; background: linear-gradient(to top, rgba(28,28,26,0.95) 0%, transparent 100%); display: flex; justify-content: space-between; align-items: flex-end; }
+    .featured-info .proj-tag { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+    .featured-info .proj-name { font-family: var(--serif); font-size: 2.2rem; font-weight: 300; color: var(--white); margin-bottom: 0.4rem; }
+    .featured-info .proj-meta { font-size: 0.73rem; color: var(--gray-light); }
+    .featured-badge { background: var(--gold); color: var(--black); font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.5rem 1rem; font-weight: 600; white-space: nowrap; }
+
+    /* PROJECTS GRID */
+    .projects-section { padding: 2rem 4rem 6rem; background: var(--black); }
+    .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .proj-card { position: relative; overflow: hidden; aspect-ratio: 4/3; background: var(--dark3); }
+    .proj-img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.55); transition: transform 0.6s ease, filter 0.4s ease; }
+    .proj-card:hover .proj-img { transform: scale(1.05); filter: brightness(0.75); }
+    .proj-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.8rem; background: linear-gradient(to top, rgba(28,28,26,0.92) 0%, transparent 100%); transform: translateY(4px); transition: transform var(--transition); }
+    .proj-card:hover .proj-overlay { transform: translateY(0); }
+    .proj-tag { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
+    .proj-name { font-family: var(--serif); font-size: 1.25rem; font-weight: 400; color: var(--white); }
+    .proj-meta { font-size: 0.68rem; color: var(--gray-light); margin-top: 0.3rem; }
+
+    /* STATS */
+    .stats-row { padding: 4rem; background: var(--dark2); display: grid; grid-template-columns: repeat(4, 1fr); border-top: 0.5px solid rgba(201,168,76,0.15); }
+    .stat-item { text-align: center; padding: 1rem; border-right: 0.5px solid rgba(201,168,76,0.15); }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: var(--serif); font-size: 3rem; font-weight: 300; color: var(--gold); line-height: 1; }
+    .stat-label { font-size: 0.63rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray); margin-top: 0.4rem; }
+
+    /* FOOTER */
+    footer { background: var(--black); border-top: 0.5px solid rgba(201,168,76,0.15); padding: 2.5rem 4rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+    .footer-logo { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; color: var(--white); }
+    .footer-logo span { color: var(--gold); }
+    .footer-links { display: flex; gap: 2rem; list-style: none; flex-wrap: wrap; }
+    .footer-links a { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray); transition: color var(--transition); }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy { font-size: 0.65rem; color: rgba(154,154,144,0.5); }
+
+    @media (max-width: 1024px) {
+      nav, .page-hero, .filter-bar, .featured, .projects-section, .stats-row { padding-left: 2rem; padding-right: 2rem; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      .page-hero { padding: 8rem 1.5rem 3rem; }
+      .filter-bar, .featured, .projects-section, .stats-row { padding: 2rem 1.5rem; }
+      .proj-grid { grid-template-columns: 1fr; }
+      .featured-overlay { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .stat-item { border-right: none; border-bottom: 0.5px solid rgba(201,168,76,0.15); }
+      footer { padding: 2rem 1.5rem; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">ADC <span>Construction</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="sherbime.html">Shërbime</a></li>
+    <li><a href="projektet.html" class="active">Projektet</a></li>
+    <li><a href="rreth.html">Rreth Nesh</a></li>
+  </ul>
+  <a href="kontakt.html" class="nav-cta">Na Kontaktoni</a>
+  <button class="nav-hamburger" onclick="document.getElementById('mobileMenu').classList.add('open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="document.getElementById('mobileMenu').classList.remove('open')">✕</button>
+  <a href="index.html" onclick="document.getElementById('mobileMenu').classList.remove('open')">Home</a>
+  <a href="sherbime.html" onclick="document.getElementById('mobileMenu').classList.remove('open')">Shërbime</a>
+  <a href="projektet.html" onclick="document.getElementById('mobileMenu').classList.remove('open')">Projektet</a>
+  <a href="rreth.html" onclick="document.getElementById('mobileMenu').classList.remove('open')">Rreth Nesh</a>
+  <a href="kontakt.html" onclick="document.getElementById('mobileMenu').classList.remove('open')">Kontakt</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="section-tag">Portfolio</div>
+  <h1 class="page-title">Projektet <em>Tona</em></h1>
+  <div class="gold-line"></div>
+  <p class="page-subtitle">48 projekte të realizuara me sukses — nga pallate rezidenciale premium deri në komplekse komerciale në të gjithë Shqipërinë.</p>
+</section>
+
+<!-- FILTER -->
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterProjects('all', this)">Të Gjitha</button>
+  <button class="filter-btn" onclick="filterProjects('rezidencial', this)">Rezidencial</button>
+  <button class="filter-btn" onclick="filterProjects('komercial', this)">Komercial</button>
+  <button class="filter-btn" onclick="filterProjects('vila', this)">Vila & Luksi</button>
+  <button class="filter-btn" onclick="filterProjects('ne-zhvillim', this)">Në Zhvillim</button>
+</div>
+
+<!-- FEATURED -->
+<section class="featured">
+  <div class="featured-tag">Projekti i Fundit</div>
+  <div class="featured-card">
+    <img class="featured-img" src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1600&q=80" alt="Rezidenca Perla">
+    <div class="featured-overlay">
+      <div class="featured-info">
+        <div class="proj-tag">Rezidencial · Tiranë · 2024</div>
+        <div class="proj-name">Rezidenca Perla</div>
+        <div class="proj-meta">18 kate · 96 apartamente · 12,400 m² · Rruga e Kavajës</div>
+      </div>
+      <div class="featured-badge">Dorëzuar 2024</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS GRID -->
+<section class="projects-section">
+  <div class="proj-grid" id="projGrid">
+
+    <div class="proj-card" data-cat="komercial">
+      <img class="proj-img" src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&q=80" alt="Torre ADC">
+      <div class="proj-overlay">
+        <div class="proj-tag">Komercial · Durrës · 2023</div>
+        <div class="proj-name">Torre ADC Business Center</div>
+        <div class="proj-meta">12 kate · 8,400 m²</div>
+      </div>
+    </div>
+
+    <div class="proj-card" data-cat="vila">
+      <img class="proj-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Vila Blu">
+      <div class="proj-overlay">
+        <div class="proj-tag">Vila & Luksi · Vlorë · 2023</div>
+        <div class="proj-name">Vila Blu — Kompleks Bregdetar</div>
+        <div class="proj-meta">24 njësi · 360° pamje deti</div>
+      </div>
+    </div>
+
+    <div class="proj-card" data-cat="rezidencial">
+      <img class="proj-img" src="https://images.unsplash.com/photo-1460317442991-0ec209397118?w=800&q=80" alt="Pallati Liri">
+      <div class="proj-overlay">
+        <div class="proj-tag">Rezidencial · Tiranë · 2022</div>
+        <div class="proj-name">Pallati Liri — Blloku</div>
+        <div class="proj-meta">14 kate · 72 apartamente</div>
+      </div>
+    </div>
+
+    <div class="proj-card" data-cat="komercial">
+      <img class="proj-img" src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80" alt="Qendra Tregëtare Durrës">
+      <div class="proj-overlay">
+        <div class="proj-tag">Komercial · Durrës · 2022</div>
+        <div class="proj-name">Qendra Tregtare Adriatik</div>
+        <div class="proj-meta">4 nivele · 22,000 m²</div>
+      </div>
+    </div>
+
+    <div class="proj-card" data-cat="ne-zhvillim">
+      <img class="proj-img" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=80" alt="Projekti i Ri">
+      <div class="proj-overlay">
+        <div class="proj-tag">Rezidencial · Tiranë · 2025</div>
+        <div class="proj-name">Sky Residence — Sauk</div>
+        <div class="proj-meta">Në ndërtim · Dorëzim Q2 2025</div>
+      </div>
+    </div>
+
+    <div class="proj-card" data-cat="vila">
+      <img class="proj-img" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80" alt="Kompleksi Riviera">
+      <div class="proj-overlay">
+        <div class="proj-tag">Vila & Luksi · Sarandë · 2021</div>
+        <div class="proj-name">Riviera Premium Villas</div>
+        <div class="proj-meta">12 vila · Pishina private</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="stat-item"><div class="stat-num">48+</div><div class="stat-label">Projekte të Realizuara</div></div>
+  <div class="stat-item"><div class="stat-num">380k+</div><div class="stat-label">m² të Ndërtuar</div></div>
+  <div class="stat-item"><div class="stat-num">12</div><div class="stat-label">Qytete në Shqipëri</div></div>
+  <div class="stat-item"><div class="stat-num">97%</div><div class="stat-label">Afate të Respektuara</div></div>
+</div>
+
+<footer>
+  <div class="footer-logo">ADC <span>Construction</span></div>
+  <ul class="footer-links">
+    <li><a href="sherbime.html">Shërbime</a></li>
+    <li><a href="projektet.html">Projektet</a></li>
+    <li><a href="rreth.html">Rreth Nesh</a></li>
+    <li><a href="kontakt.html">Kontakt</a></li>
+  </ul>
+  <div class="footer-copy">© 2024 ADC Construction. Të gjitha të drejtat e rezervuara.</div>
+</footer>
+
+<script>
+  function filterProjects(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.proj-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+</script>
+
+</body>
+</html>

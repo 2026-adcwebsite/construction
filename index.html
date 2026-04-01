@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ADC Construction — Kompani Ndërtimi Premium në Shqipëri.">
+  <title>ADC Construction — Kryefaqja</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold: #C9A84C; --gold-light: #E8C97A; --gold-dark: #8B6914;
+      --black: #1C1C1A; --dark: #232320; --dark2: #2A2A27; --dark3: #313130;
+      --white: #F5F3EE; --gray: #9A9A90; --gray-light: #C5C5BC;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Montserrat', sans-serif;
+      --transition: 0.3s ease;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--black); color: var(--white); font-family: var(--sans); font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+    a { text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(28,28,26,0.93);
+      backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid rgba(201,168,76,0.2);
+    }
+    .nav-logo { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; color: var(--white); letter-spacing: 0.05em; }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray); transition: color var(--transition); }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-cta { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); border: 0.5px solid var(--gold); padding: 0.6rem 1.4rem; transition: all var(--transition); }
+    .nav-cta:hover { background: var(--gold); color: var(--black); }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+    .nav-hamburger span { display: block; width: 24px; height: 1px; background: var(--gold); transition: all var(--transition); }
+    .mobile-menu { display: none; position: fixed; inset: 0; background: var(--black); z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-size: 1.1rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray); transition: color var(--transition); }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-close { position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; color: var(--gold); font-size: 1.8rem; cursor: pointer; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 0 4rem 5rem; position: relative;
+      background: linear-gradient(to right, rgba(28,28,26,0.96) 40%, rgba(28,28,26,0.45) 100%),
+        url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=80') center/cover no-repeat;
+    }
+    .hero-eyebrow { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 1rem; }
+    .hero-eyebrow::before { content: ''; display: block; width: 40px; height: 0.5px; background: var(--gold); }
+    .hero h1 { font-family: var(--serif); font-size: clamp(3.5rem, 7vw, 6.5rem); font-weight: 300; line-height: 1.0; max-width: 700px; margin-bottom: 2rem; }
+    .hero h1 em { font-style: italic; color: var(--gold); }
+    .hero-sub { font-size: 0.85rem; letter-spacing: 0.05em; color: var(--gray); max-width: 420px; margin-bottom: 3rem; line-height: 1.9; }
+    .hero-actions { display: flex; gap: 1.5rem; align-items: center; }
+    .btn-primary { display: inline-block; background: var(--gold); color: var(--black); font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 1rem 2.5rem; font-weight: 500; transition: background var(--transition); }
+    .btn-primary:hover { background: var(--gold-light); }
+    .btn-ghost { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--white); display: inline-flex; align-items: center; gap: 0.6rem; transition: color var(--transition); }
+    .btn-ghost:hover { color: var(--gold); }
+    .btn-ghost::after { content: '→'; font-size: 1rem; }
+    .hero-stats { position: absolute; right: 4rem; bottom: 5rem; display: flex; flex-direction: column; gap: 2rem; }
+    .hero-stat { text-align: right; }
+    .hero-stat-num { font-family: var(--serif); font-size: 2.8rem; font-weight: 300; color: var(--gold); line-height: 1; }
+    .hero-stat-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); margin-top: 0.3rem; }
+
+    /* PREVIEW SECTIONS */
+    .preview { padding: 6rem 4rem; background: var(--dark2); }
+    .section-tag { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem; }
+    .section-tag::before { content: ''; display: block; width: 30px; height: 0.5px; background: var(--gold); }
+    .section-title { font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 300; line-height: 1.1; margin-bottom: 1.5rem; }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .preview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 3rem; background: rgba(201,168,76,0.1); }
+    .preview-card { background: var(--dark2); padding: 2.5rem 2rem; transition: background var(--transition); }
+    .preview-card:hover { background: var(--dark3); }
+    .preview-num { font-family: var(--serif); font-size: 2.5rem; font-weight: 300; color: rgba(201,168,76,0.2); line-height: 1; margin-bottom: 1rem; }
+    .preview-title { font-family: var(--serif); font-size: 1.2rem; color: var(--white); margin-bottom: 0.6rem; }
+    .preview-desc { font-size: 0.77rem; color: var(--gray); line-height: 1.8; }
+    .preview-footer { display: flex; justify-content: flex-end; margin-top: 2.5rem; }
+    .link-gold { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); transition: color var(--transition); }
+    .link-gold:hover { color: var(--gold-light); }
+
+    /* STATS BAR */
+    .stats-bar { padding: 4rem; background: var(--dark); display: grid; grid-template-columns: repeat(4, 1fr); border-top: 0.5px solid rgba(201,168,76,0.15); border-bottom: 0.5px solid rgba(201,168,76,0.15); }
+    .stat-item { text-align: center; padding: 1rem; border-right: 0.5px solid rgba(201,168,76,0.15); }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: var(--serif); font-size: 3rem; font-weight: 300; color: var(--gold); line-height: 1; }
+    .stat-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); margin-top: 0.5rem; }
+
+    /* FOOTER */
+    footer { background: var(--black); border-top: 0.5px solid rgba(201,168,76,0.15); padding: 2.5rem 4rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+    .footer-logo { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; color: var(--white); }
+    .footer-logo span { color: var(--gold); }
+    .footer-links { display: flex; gap: 2rem; list-style: none; flex-wrap: wrap; }
+    .footer-links a { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray); transition: color var(--transition); }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy { font-size: 0.65rem; color: rgba(154,154,144,0.5); }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      .hero { padding: 0 1.5rem 3rem; }
+      .hero-stats { display: none; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+      .preview, .stats-bar { padding: 4rem 1.5rem; }
+      .preview-grid { grid-template-columns: 1fr; }
+      .stats-bar { grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .stat-item { border-right: none; border-bottom: 0.5px solid rgba(201,168,76,0.15); padding-bottom: 1.5rem; }
+      footer { padding: 2rem 1.5rem; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">ADC <span>Construction</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="sherbime.html">Shërbime</a></li>
+    <li><a href="projektet.html">Projektet</a></li>
+    <li><a href="rreth.html">Rreth Nesh</a></li>
+  </ul>
+  <a href="kontakt.html" class="nav-cta">Na Kontaktoni</a>
+  <button class="nav-hamburger" onclick="document.getElementById('mobileMenu').classList.add('open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="document.getElementById('mobileMenu').classList.remove('open')">✕</button>
+  <a href="index.html" onclick="document.getElementById('mobileMenu').classList.remove('open')">Home</a>
+  <a href="sherbime.html" onclick="document.getElementById('mobileMenu').classList.remove('open')">Shërbime</a>
+  <a href="projektet.html" onclick="document.getElementById('mobileMenu').classList.remove('open')">Projektet</a>
+  <a href="rreth.html" onclick="document.getElementById('mobileMenu').classList.remove('open')">Rreth Nesh</a>
+  <a href="kontakt.html" onclick="document.getElementById('mobileMenu').classList.remove('open')">Kontakt</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-eyebrow">Ndërtim Cilësor që nga 2005</div>
+  <h1>Ndërtojmë <em>Vizione,</em><br>Jo vetëm Pallate.</h1>
+  <p class="hero-sub">ADC Construction realizon projekte rezidenciale dhe komerciale premium në Shqipëri — me arkitekturë të shkëlqyer dhe standarde ndërkombëtare.</p>
+  <div class="hero-actions">
+    <a href="projektet.html" class="btn-primary">Shiko Projektet</a>
+    <a href="kontakt.html" class="btn-ghost">Na Kontaktoni</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num">48+</div><div class="hero-stat-label">Projekte të Realizuara</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">19</div><div class="hero-stat-label">Vite Eksperiencë</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">1200+</div><div class="hero-stat-label">Banorë të Kënaqur</div></div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num">48+</div><div class="stat-label">Projekte të Realizuara</div></div>
+  <div class="stat-item"><div class="stat-num">19</div><div class="stat-label">Vite Eksperiencë</div></div>
+  <div class="stat-item"><div class="stat-num">1200+</div><div class="stat-label">Banorë të Kënaqur</div></div>
+  <div class="stat-item"><div class="stat-num">97%</div><div class="stat-label">Afate të Respektuara</div></div>
+</div>
+
+<!-- PREVIEW -->
+<section class="preview">
+  <div class="section-tag">Çfarë Ofrojmë</div>
+  <div class="section-title">Shërbime <em>të Integruara</em></div>
+  <div class="preview-grid">
+    <div class="preview-card">
+      <div class="preview-num">01</div>
+      <div class="preview-title">Ndërtim Rezidencial</div>
+      <p class="preview-desc">Pallate premium me dizajn bashkëkohor dhe finishe luksoze sipas standardeve europiane.</p>
+    </div>
+    <div class="preview-card">
+      <div class="preview-num">02</div>
+      <div class="preview-title">Projekte Komerciale</div>
+      <p class="preview-desc">Qendra tregtare, zyra dhe komplekse biznesi për efikasitet dhe imazh profesional.</p>
+    </div>
+    <div class="preview-card">
+      <div class="preview-num">03</div>
+      <div class="preview-title">Design & Arkitekturë</div>
+      <p class="preview-desc">Studim i plotë arkitektonik — render 3D, planimetri dhe vizualizim realist.</p>
+    </div>
+  </div>
+  <div class="preview-footer">
+    <a href="sherbime.html" class="link-gold">Të gjitha shërbimet →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">ADC <span>Construction</span></div>
+  <ul class="footer-links">
+    <li><a href="sherbime.html">Shërbime</a></li>
+    <li><a href="projektet.html">Projektet</a></li>
+    <li><a href="rreth.html">Rreth Nesh</a></li>
+    <li><a href="kontakt.html">Kontakt</a></li>
+  </ul>
+  <div class="footer-copy">© 2024 ADC Construction. Të gjitha të drejtat e rezervuara.</div>
+</footer>
+
+</body>
+</html>
